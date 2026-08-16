@@ -1,6 +1,5 @@
-import type { HTMLAttributes } from "react";
+import { type HTMLAttributes } from "react";
 import type { MenuItemDTO } from "./data";
-import "./MenuItem.css";
 
 interface MenuItemProps extends HTMLAttributes<HTMLLIElement> {
   className?: string;
@@ -13,7 +12,11 @@ export const MenuItem = ({
   ...htmlAttrs
 }: MenuItemProps) => {
   return (
-    <li className={`MenuItem ${className ?? ""}`} {...htmlAttrs}>
+    <li
+      data-item-id={menuItem.id}
+      className={`MenuItem ${className ?? ""}`}
+      {...htmlAttrs}
+    >
       <a href={menuItem.url}>{menuItem.label}</a>
     </li>
   );

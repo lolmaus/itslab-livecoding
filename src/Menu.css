@@ -2,6 +2,16 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-
+  max-height: 27px;
+  overflow: hidden;
   list-style: none;
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+.wrapper {
+  display: flex;
+  align-items: center;
+  padding: 30px;
 }

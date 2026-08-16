@@ -5,11 +5,13 @@ import "./Dropdown.css";
 interface DropdownProps extends HTMLAttributes<HTMLDivElement> {
   className?: string;
   menuItems: MenuItemDTO[];
+  ulRef: React.RefObject<HTMLUListElement>;
 }
 
 export const Dropdown = ({
   className,
   menuItems,
+  ulRef,
   ...htmlAttrs
 }: DropdownProps) => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -24,11 +26,13 @@ export const Dropdown = ({
       </button>
 
       <ul className={`Dropdown_Popup ${isDropdownOpen ? "_open" : ""}`}>
-        {menuItems.map((item) => (
-          <li key={item.id} className="Dropdown_MenuItem">
-            <a href={item.url}>{item.label}</a>
-          </li>
-        ))}
+        {menuItems.map((item) => {
+          return (
+            <li key={item.id} className="Dropdown_MenuItem">
+              <a href={item.url}>{item.label}</a>
+            </li>
+          );
+        })}
       </ul>
     </div>
   );
